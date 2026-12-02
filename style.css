@@ -75,8 +75,9 @@ body {
   margin: 0;
   font-style: italic;
   font-weight: 500;
-  font-size: clamp(1.4rem, 5.6vw, 1.9rem);
+  font-size: clamp(1.15rem, 4.6vw, 1.55rem);
   line-height: 1.35;
+  text-wrap: balance;
 }
 .sign {
   margin: .7rem 0 0;
