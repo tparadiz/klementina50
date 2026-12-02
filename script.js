@@ -337,7 +337,7 @@
   const petalColors = [['#fbd0dc', '#f09ab8'], ['#f9d9e2', '#e58fab'], ['#ffe1d2', '#f2a084'], ['#f3a6c6', '#dc5f8e']];
 
   function dropPetal(x, y) {
-    if (reduceMotion || document.querySelectorAll('.petal').length >= 8) return;
+    if (reduceMotion || document.querySelectorAll('.petal').length >= 60) return;   // zgornja meja zaradi zmogljivosti
     const p = document.createElement('i');
     const [a, b] = petalColors[Math.floor(Math.random() * petalColors.length)];
     const size = 11 + Math.random() * 8;
@@ -416,14 +416,10 @@
     if (!spring.on) { spring.on = true; spring.t = performance.now(); requestAnimationFrame(springStep); }
   }
 
-  let lastTapAt = 0;
   document.addEventListener('pointerdown', () => {
     if (!ready || reduceMotion) return;
     shake();
-    const now = performance.now();
-    if (now - lastTapAt < 500) return;                   // listi le občasno, ne ob vsakem hitrem kliku
-    lastTapAt = now;
-    for (let i = 0; i < 4; i++) setTimeout(petalFromRandomFlower, 120 + i * 170);
+    for (let i = 0; i < 5; i++) setTimeout(petalFromRandomFlower, 60 + i * 110 + Math.random() * 60);   // listi pri vsakem dotiku
   });
 
   // če se vrne po daljšem času, naj roža znova zacveti

@@ -79,6 +79,7 @@ body {
   line-height: 1.35;
   text-wrap: balance;
 }
+.thought span { display: block; text-wrap: balance; }
 .sign {
   margin: .7rem 0 0;
   font-style: italic;
